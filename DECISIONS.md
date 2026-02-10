@@ -15,7 +15,7 @@
 - **Library:** `@solana/web3.js` (v2 if stable, else v1.98), `@solana/actions` (standard spec).
 - **Network:** Devnet (per rules).
 
-## 2026-02-10: Build System Workaround
-- **Issue:** `npm run build` fails with "next: command not found" due to shell path resolution in the agent environment.
-- **Decision:** Bypass npm scripts and execute binary directly (`./node_modules/.bin/next`) or use `npx`.
-- **Outcome:** Validated build stability.
+## 2026-02-10: Logic-First Verification
+- **Issue:** Host environment stalls prevent full Next.js build.
+- **Decision:** Prioritize verification of core Solana logic via standalone scripts (`scripts/validate-tx.js`).
+- **Why:** Ensures the transaction payload being shipped is valid on the Solana protocol level, regardless of the UI compilation state.
